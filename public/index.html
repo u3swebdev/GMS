@@ -1,0 +1,2181 @@
+﻿<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Garage Management System — U3S Business Solution</title>
+  <style>
+    :root {
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 12px;
+      --space-4: 16px;
+      --space-5: 20px;
+      --space-6: 24px;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --touch-min: 44px;
+
+      --bg-app: #f4f6f9;
+      --bg-surface: #ffffff;
+      --bg-subtle: #eef2f6;
+      --bg-input: #ffffff;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border-subtle: #dbe2ea;
+      --accent-primary: #0f62fe;
+      --accent-primary-hover: #0353e9;
+      --accent-contrast: #ffffff;
+      --success-bg: #dcfce7;
+      --success-text: #166534;
+      --warn-bg: #fef3c7;
+      --warn-text: #92400e;
+      --danger-bg: #fee2e2;
+      --danger-text: #991b1b;
+      --shadow-card: 0 2px 10px rgba(15, 23, 42, 0.06);
+    }
+
+    [data-theme="dark"] {
+      --bg-app: #0b0f17;
+      --bg-surface: #131a26;
+      --bg-subtle: #1b2536;
+      --bg-input: #0f1622;
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border-subtle: #263248;
+      --accent-primary: #4589ff;
+      --accent-primary-hover: #6ea6ff;
+      --accent-contrast: #081020;
+      --success-bg: rgba(22, 101, 52, 0.28);
+      --success-text: #86efac;
+      --warn-bg: rgba(146, 64, 14, 0.30);
+      --warn-text: #fcd34d;
+      --danger-bg: rgba(153, 27, 27, 0.30);
+      --danger-text: #fca5a5;
+      --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.35);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      background-color: var(--bg-app);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.45;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: var(--space-3) var(--space-3) var(--space-6);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+    }
+
+    .topbar {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: var(--space-3) var(--space-4);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+    }
+
+    .topbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-2);
+      flex-wrap: wrap;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .brand-sub {
+      margin: 2px 0 0;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .tenant-strip {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-2);
+    }
+
+    @media (min-width: 640px) {
+      .tenant-strip {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .nav-strip {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--space-2);
+    }
+
+    @media (min-width: 640px) {
+      .nav-strip {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .nav-btn {
+      min-height: var(--touch-min);
+      padding: var(--space-2) var(--space-3);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-2);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nav-btn[aria-selected="true"] {
+      background: var(--accent-primary);
+      border-color: var(--accent-primary);
+      color: var(--accent-contrast);
+    }
+
+    .panel {
+      display: none;
+      flex-direction: column;
+      gap: var(--space-4);
+    }
+
+    .panel.active {
+      display: flex;
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: var(--space-4);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+      min-width: 0;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-2);
+      flex-wrap: wrap;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .field-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-3);
+    }
+
+    @media (min-width: 640px) {
+      .field-grid.two-col {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-1);
+      min-width: 0;
+    }
+
+    label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    input, select, textarea {
+      width: 100%;
+      max-width: 100%;
+      min-height: var(--touch-min);
+      padding: var(--space-2) var(--space-3);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-input);
+      color: var(--text-primary);
+      font-size: 0.95rem;
+      font-family: inherit;
+    }
+
+    textarea {
+      min-height: 76px;
+      resize: vertical;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: 2px solid var(--accent-primary);
+      outline-offset: 1px;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+    }
+
+    .btn {
+      min-height: var(--touch-min);
+      padding: var(--space-2) var(--space-4);
+      border-radius: var(--radius-md);
+      border: 1px solid transparent;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-2);
+      text-decoration: none;
+      flex: 1 1 auto;
+    }
+
+    @media (min-width: 640px) {
+      .btn {
+        flex: 0 0 auto;
+      }
+    }
+
+    .btn-primary {
+      background: var(--accent-primary);
+      color: var(--accent-contrast);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-primary-hover);
+    }
+
+    .btn-secondary {
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      border-color: var(--border-subtle);
+    }
+
+    .btn-danger {
+      background: var(--danger-bg);
+      color: var(--danger-text);
+    }
+
+    .scanner-box {
+      border: 1px dashed var(--border-subtle);
+      background: var(--bg-subtle);
+      border-radius: var(--radius-md);
+      padding: var(--space-3);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+
+    .video-wrap {
+      display: none;
+      width: 100%;
+      max-height: 260px;
+      overflow: hidden;
+      border-radius: var(--radius-sm);
+      background: #000000;
+    }
+
+    .video-wrap.active {
+      display: block;
+    }
+
+    video#barcodeVideo {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px var(--space-2);
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .badge-ok {
+      background: var(--success-bg);
+      color: var(--success-text);
+    }
+
+    .badge-warn {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+    }
+
+    .badge-err {
+      background: var(--danger-bg);
+      color: var(--danger-text);
+    }
+
+    .notice {
+      padding: var(--space-3);
+      border-radius: var(--radius-md);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-size: 0.88rem;
+    }
+
+    .record-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+    }
+
+    .record-item {
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-subtle);
+      border-radius: var(--radius-md);
+      padding: var(--space-3);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+      min-width: 0;
+      word-break: break-word;
+    }
+
+    .record-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-2);
+      flex-wrap: wrap;
+    }
+
+    .record-title {
+      font-weight: 700;
+      font-size: 0.98rem;
+    }
+
+    .record-meta {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .memory-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+      gap: var(--space-2);
+    }
+
+    .memory-thumb {
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      background: var(--bg-subtle);
+      padding: var(--space-2);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-1);
+    }
+
+    .memory-thumb img {
+      width: 100%;
+      height: 84px;
+      object-fit: cover;
+      border-radius: var(--space-1);
+      display: block;
+    }
+
+    .memory-caption {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .empty-state {
+      border: 1px dashed var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: var(--space-5) var(--space-4);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-3);
+      color: var(--text-muted);
+    }
+
+    .app-footer {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: var(--space-4);
+      box-shadow: var(--shadow-card);
+      text-align: center;
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-1);
+    }
+
+    .app-footer a {
+      color: var(--accent-primary);
+      font-weight: 600;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-row">
+        <div>
+          <h1 class="brand-title">Garage Management System</h1>
+          <p class="brand-sub">Clients, Vehicle History, Serial Barcodes &amp; WhatsApp Dispatch</p>
+        </div>
+        <button type="button" id="themeToggleBtn" class="btn btn-secondary" aria-label="Toggle light or dark theme">
+          <span id="themeIcon">🌙</span>
+          <span id="themeLabel">Dark Theme</span>
+        </button>
+      </div>
+
+      <div class="tenant-strip">
+        <div class="field">
+          <label for="tenantSelect">Garage / Tenant</label>
+          <select id="tenantSelect" aria-label="Select Garage Tenant">
+            <option value="">Loading tenants from database...</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="operatorInput">Operator / Advisor Name</label>
+          <input id="operatorInput" type="text" placeholder="Enter operator name for audit log" />
+        </div>
+      </div>
+
+      <nav class="nav-strip" role="tablist" aria-label="Garage Modules">
+        <button type="button" class="nav-btn" role="tab" aria-selected="true" data-tab="vehicles">
+          🚗 Client &amp; History
+        </button>
+        <button type="button" class="nav-btn" role="tab" aria-selected="false" data-tab="scanner">
+          📷 Serial Scanner
+        </button>
+        <button type="button" class="nav-btn" role="tab" aria-selected="false" data-tab="jobs">
+          🛠️ Job Cards &amp; Billing
+        </button>
+        <button type="button" class="nav-btn" role="tab" aria-selected="false" data-tab="whatsapp">
+          💬 WhatsApp Bill &amp; Photos
+        </button>
+      </nav>
+    </header>
+
+    <div id="globalNotice" class="notice" role="status" aria-live="polite">
+      Ready. Select a garage tenant to load live records from your database.
+    </div>
+
+    <!-- 1. CLIENT & VEHICLE HISTORY + CREATE & SOFT-DELETE FORMS -->
+    <section id="tab-vehicles" class="panel active" role="tabpanel">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Vehicle &amp; Service History Lookup</h2>
+          <button type="button" id="refreshHistoryBtn" class="btn btn-secondary">↻ Refresh</button>
+        </div>
+        <div class="field-grid two-col">
+          <div class="field">
+            <label for="vehicleSelect">Select Vehicle (Reg. No / Client)</label>
+            <select id="vehicleSelect">
+              <option value="">Loading vehicles...</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="vehicleSearchInput">Quick Filter by Reg. No, Client, or Phone</label>
+            <input id="vehicleSearchInput" type="search" placeholder="Type registration number or phone..." />
+          </div>
+        </div>
+        <div id="vehicleProfileBox" class="notice">
+          Select a vehicle to inspect owner details, odometer log, and past service visits.
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Past Service History Timeline</h2>
+        </div>
+        <div id="serviceHistoryList" class="record-list">
+          <div class="empty-state">
+            <span>No service history loaded yet.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">New Client Registration</h2>
+        </div>
+        <form id="createClientForm" class="field-grid two-col">
+          <div class="field">
+            <label for="clientNameInput">Full Name *</label>
+            <input id="clientNameInput" type="text" required placeholder="Customer full name" />
+          </div>
+          <div class="field">
+            <label for="clientMobileInput">Mobile Number *</label>
+            <input id="clientMobileInput" type="tel" required placeholder="Mobile number" />
+          </div>
+          <div class="field">
+            <label for="clientWhatsappInput">WhatsApp Number *</label>
+            <input id="clientWhatsappInput" type="tel" required placeholder="e.g. 917992616555" />
+          </div>
+          <div class="field">
+            <label for="clientGstInput">GSTIN (Optional)</label>
+            <input id="clientGstInput" type="text" placeholder="GSTIN if applicable" />
+          </div>
+          <div class="field" style="grid-column: 1 / -1;">
+            <label for="clientAddressInput">Address / Notes</label>
+            <input id="clientAddressInput" type="text" placeholder="Address or customer notes" />
+          </div>
+          <div class="btn-row" style="grid-column: 1 / -1;">
+            <button type="submit" class="btn btn-primary">➕ Save Client</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">New Vehicle Registration</h2>
+        </div>
+        <form id="createVehicleForm" class="field-grid two-col">
+          <div class="field">
+            <label for="vehClientSelect">Owner / Client *</label>
+            <select id="vehClientSelect" required>
+              <option value="">Select client...</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="vehRegInput">Registration Number *</label>
+            <input id="vehRegInput" type="text" required placeholder="e.g. OD02AB1234" />
+          </div>
+          <div class="field">
+            <label for="vehMakeInput">Make *</label>
+            <input id="vehMakeInput" type="text" required placeholder="e.g. Volkswagen" />
+          </div>
+          <div class="field">
+            <label for="vehModelInput">Model *</label>
+            <input id="vehModelInput" type="text" required placeholder="e.g. Vento" />
+          </div>
+          <div class="field">
+            <label for="vehFuelSelect">Fuel Type (DB Lookup) *</label>
+            <select id="vehFuelSelect" required>
+              <option value="">Loading fuel types...</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="vehOdometerInput">Current Odometer (km) *</label>
+            <input id="vehOdometerInput" type="number" min="0" required placeholder="0" />
+          </div>
+          <div class="btn-row" style="grid-column: 1 / -1;">
+            <button type="submit" class="btn btn-primary">➕ Save Vehicle</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Soft-Delete Record (is_active = false, deleted_at = now())</h2>
+        </div>
+        <form id="softDeleteForm" class="field-grid two-col">
+          <div class="field">
+            <label for="softDeleteTypeSelect">Record Type *</label>
+            <select id="softDeleteTypeSelect" required>
+              <option value="client">Client</option>
+              <option value="vehicle">Vehicle</option>
+              <option value="job_card">Job Card</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="softDeleteRecordSelect">Select Active Record *</label>
+            <select id="softDeleteRecordSelect" required>
+              <option value="">Select record...</option>
+            </select>
+          </div>
+          <div class="btn-row" style="grid-column: 1 / -1;">
+            <button type="submit" class="btn btn-danger">🗑️ Soft-Delete Selected Record</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- 2. SPARE PARTS MASTER, CAMERA SCANNER, INWARD SERIAL, ISSUE & RETURN/SCRAP -->
+    <section id="tab-scanner" class="panel" role="tabpanel">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">New Spare Part Master Item</h2>
+        </div>
+        <form id="createPartForm" class="field-grid two-col">
+          <div class="field">
+            <label for="partCodeInput">Part Code *</label>
+            <input id="partCodeInput" type="text" required placeholder="e.g. PRT-BRK-02" />
+          </div>
+          <div class="field">
+            <label for="partNameInput">Part Name *</label>
+            <input id="partNameInput" type="text" required placeholder="e.g. Front Brake Pad Set" />
+          </div>
+          <div class="field">
+            <label for="partCategorySelect">Category (DB Lookup) *</label>
+            <select id="partCategorySelect" required>
+              <option value="">Loading categories...</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="partUnitPriceInput">Unit Price (₹) *</label>
+            <input id="partUnitPriceInput" type="number" min="0" step="0.01" required placeholder="0.00" />
+          </div>
+          <div class="field">
+            <label for="partTaxRateInput">Tax Rate (%) *</label>
+            <input id="partTaxRateInput" type="number" min="0" step="0.01" required value="0" />
+          </div>
+          <div class="field">
+            <label for="partReorderInput">Reorder Level</label>
+            <input id="partReorderInput" type="number" min="0" value="0" />
+          </div>
+          <div class="btn-row" style="grid-column: 1 / -1;">
+            <button type="submit" class="btn btn-primary">➕ Save Spare Part</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Part Serial Barcode Scanner (Device Camera)</h2>
+          <span id="scannerStatusBadge" class="badge badge-warn">Camera Idle</span>
+        </div>
+
+        <div class="scanner-box">
+          <div class="btn-row">
+            <button type="button" id="startCameraBtn" class="btn btn-primary">📷 Start Camera Scan</button>
+            <button type="button" id="stopCameraBtn" class="btn btn-secondary" disabled>⏹ Stop Camera</button>
+          </div>
+          <div id="videoWrap" class="video-wrap">
+            <video id="barcodeVideo" playsinline muted></video>
+          </div>
+          <small class="record-meta">
+            Scanned barcode fills the active Serial Number input automatically, with manual entry fallback if camera access is blocked.
+          </small>
+        </div>
+
+        <form id="serialLookupForm" class="field-grid two-col">
+          <div class="field">
+            <label for="serialNumberInput">Part Serial / Barcode Number (Lookup / Issue / Return / Scrap)</label>
+            <input id="serialNumberInput" type="text" required placeholder="Scan or enter part serial number" />
+          </div>
+          <div class="field">
+            <label for="targetJobCardForPart">Assign to Active Job Card (For Issue)</label>
+            <select id="targetJobCardForPart">
+              <option value="">Lookup only / Select job card to issue</option>
+            </select>
+          </div>
+          <div class="btn-row" style="grid-column: 1 / -1;">
+            <button type="submit" class="btn btn-primary">🔍 Lookup Serial &amp; Part</button>
+            <button type="button" id="issueSerialBtn" class="btn btn-secondary">➕ Issue to Job Card</button>
+            <button type="button" id="returnSerialBtn" class="btn btn-secondary">↩️ Return (Add Stock)</button>
+            <button type="button" id="scrapSerialBtn" class="btn btn-danger">⚠️ Scrap (No Stock)</button>
+          </div>
+        </form>
+
+        <div id="serialResultBox" class="notice">
+          Scan a barcode or enter a serial number to check part name, unit price, tax rate, stock status, and warranty.
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Inward Spare Part Serial Stock</h2>
+        </div>
+        <form id="inwardSerialForm" class="field-grid two-col">
+          <div class="field">
+            <label for="inwardPartSelect">Spare Part *</label>
+            <select id="inwardPartSelect" required>
+              <option value="">Loading spare parts...</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="inwardSerialInput">New Serial Barcode *</label>
+            <input id="inwardSerialInput" type="text" required placeholder="Scan or enter serial number" />
+          </div>
+          <div class="field">
+            <label for="inwardWarrantyInput">Warranty (Months)</label>
+            <input id="inwardWarrantyInput" type="number" min="0" value="0" />
+          </div>
+          <div class="field">
+            <label for="inwardSymbologyInput">Barcode Format (Optional)</label>
+            <input id="inwardSymbologyInput" type="text" placeholder="e.g. CODE_128" />
+          </div>
+          <div class="btn-row" style="grid-column: 1 / -1;">
+            <button type="submit" class="btn btn-primary">📥 Record Inward Serial &amp; Add Stock</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- 3. JOB CARDS, LINE ITEMS VIEW, STAGE/WORK UPDATE, INVOICE & PAYMENTS -->
+    <section id="tab-jobs" class="panel" role="tabpanel">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Job Card Parts &amp; Labor Items</h2>
+          <button type="button" id="refreshJobItemsBtn" class="btn btn-secondary">↻ Load Items</button>
+        </div>
+        <div class="field">
+          <label for="inspectJobCardSelect">Select Job Card to View Parts &amp; Labor Lines</label>
+          <select id="inspectJobCardSelect">
+            <option value="">Select job card...</option>
+          </select>
+        </div>
+        <div id="jobCardItemsList" class="record-list">
+          <div class="empty-state">
+            <span>Select a job card to inspect issued parts, serials, and labor lines.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Create Job Card</h2>
+        </div>
+        <form id="createJobCardForm" class="field-grid two-col">
+          <div class="field">
+            <label for="jcVehicleSelect">Vehicle *</label>
+            <select id="jcVehicleSelect" required>
+              <option value="">Select vehicle...</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="jcNumberInput">Job Card Number *</label>
+            <input id="jcNumberInput" type="text" required placeholder="e.g. JC-2026-0002" />
+          </div>
+          <div class="field">
+            <label for="jcStageSelect">Stage (DB Lookup) *</label>
+            <select id="jcStageSelect" required>
+              <option value="">Loading stages...</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="jcOdometerInput">Odometer In (km) *</label>
+            <input id="jcOdometerInput" type="number" min="0" required placeholder="0" />
+          </div>
+          <div class="field">
+            <label for="jcBayInput">Bay / Mechanic</label>
+            <input id="jcBayInput" type="text" placeholder="e.g. Bay 02 - Rajesh" />
+          </div>
+          <div class="field">
+            <label for="jcLaborInput">Estimated Labor (₹)</label>
+            <input id="jcLaborInput" type="number" min="0" step="0.01" value="0" />
+          </div>
+          <div class="field" style="grid-column: 1 / -1;">
+            <label for="jcComplaintsInput">Customer Complaints / Work Scope</label>
+            <textarea id="jcComplaintsInput" placeholder="Describe reported issue or service checklist..."></textarea>
+          </div>
+          <div class="btn-row" style="grid-column: 1 / -1;">
+            <button type="submit" class="btn btn-primary">➕ Open Job Card</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Update Job Card Stage &amp; Work Summary</h2>
+        </div>
+        <form id="updateJobCardForm" class="field-grid two-col">
+          <div class="field">
+            <label for="updJobCardSelect">Select Job Card *</label>
+            <select id="updJobCardSelect" required>
+              <option value="">Select job card...</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="updStageSelect">New Stage (DB Lookup) *</label>
+            <select id="updStageSelect" required>
+              <option value="">Loading stages...</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="updOdometerOutInput">Odometer Out (km)</label>
+            <input id="updOdometerOutInput" type="number" min="0" placeholder="Optional exit odometer" />
+          </div>
+          <div class="field">
+            <label for="updLaborInput">Final Labor Amount (₹)</label>
+            <input id="updLaborInput" type="number" min="0" step="0.01" placeholder="Optional labor update" />
+          </div>
+          <div class="field" style="grid-column: 1 / -1;">
+            <label for="updWorkSummaryInput">Work Summary &amp; Action Taken</label>
+            <textarea id="updWorkSummaryInput" placeholder="Summarize completed repairs, checks, and notes..."></textarea>
+          </div>
+          <div class="field" style="grid-column: 1 / -1;">
+            <label>
+              <input id="updMarkClosedCheckbox" type="checkbox" style="width:auto; min-height:auto; margin-right:8px;" />
+              Mark job card closed timestamp if completed
+            </label>
+          </div>
+          <div class="btn-row" style="grid-column: 1 / -1;">
+            <button type="submit" class="btn btn-primary">💾 Update Job Card</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Generate Invoice from Job Card</h2>
+        </div>
+        <form id="generateInvoiceForm" class="field-grid two-col">
+          <div class="field">
+            <label for="invJobCardSelect">Job Card *</label>
+            <select id="invJobCardSelect" required>
+              <option value="">Select job card...</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="invNumberInput">Invoice Number *</label>
+            <input id="invNumberInput" type="text" required placeholder="e.g. INV-2026-0002" />
+          </div>
+          <div class="field">
+            <label for="invLaborTaxInput">Labor Tax (%)</label>
+            <input id="invLaborTaxInput" type="number" min="0" step="0.01" value="0" />
+          </div>
+          <div class="field">
+            <label for="invDiscountInput">Discount Amount (₹)</label>
+            <input id="invDiscountInput" type="number" min="0" step="0.01" value="0" />
+          </div>
+          <div class="btn-row" style="grid-column: 1 / -1;">
+            <button type="submit" class="btn btn-primary">🧾 Generate Invoice</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Record Payment Against Balance Due</h2>
+        </div>
+        <form id="recordPaymentForm" class="field-grid two-col">
+          <div class="field">
+            <label for="payInvoiceSelect">Invoice (Shows Balance Due) *</label>
+            <select id="payInvoiceSelect" required>
+              <option value="">Select invoice...</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="payModeSelect">Payment Mode (DB Lookup) *</label>
+            <select id="payModeSelect" required>
+              <option value="">Loading payment modes...</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="payAmountInput">Amount Received (₹) *</label>
+            <input id="payAmountInput" type="number" min="0.01" step="0.01" required placeholder="0.00" />
+          </div>
+          <div class="field">
+            <label for="payRefInput">Transaction / Receipt Ref</label>
+            <input id="payRefInput" type="text" placeholder="UPI / Txn / Receipt reference" />
+          </div>
+          <div class="btn-row" style="grid-column: 1 / -1;">
+            <button type="submit" class="btn btn-primary">💳 Record Payment</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Active &amp; Recent Job Cards</h2>
+          <button type="button" id="refreshJobsBtn" class="btn btn-secondary">↻ Reload</button>
+        </div>
+        <div id="jobCardsList" class="record-list">
+          <div class="empty-state">
+            <span>No job cards found for the selected tenant.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Invoices &amp; Balance Due</h2>
+        </div>
+        <div id="invoicesList" class="record-list">
+          <div class="empty-state">
+            <span>No invoices generated yet.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. WHATSAPP BILL & IN-MEMORY PHOTO SHARE + FILTERABLE DISPATCH LOGS -->
+    <section id="tab-whatsapp" class="panel" role="tabpanel">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Send Bill &amp; Photos via WhatsApp</h2>
+          <span class="badge badge-ok">Photos Stay in Device Memory</span>
+        </div>
+
+        <form id="whatsappDispatchForm" class="field-grid">
+          <div class="field-grid two-col">
+            <div class="field">
+              <label for="waClientSelect">Client &amp; WhatsApp Number</label>
+              <select id="waClientSelect" required>
+                <option value="">Loading clients...</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="waInvoiceSelect">Invoice / Bill Reference</label>
+              <select id="waInvoiceSelect">
+                <option value="">Select invoice (optional if sending photos only)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field-grid two-col">
+            <div class="field">
+              <label for="waRecipientInput">WhatsApp Number (Country Code + Digits)</label>
+              <input id="waRecipientInput" type="tel" required placeholder="e.g. 917992616555" />
+            </div>
+            <div class="field">
+              <label for="waPhotoStageSelect">Photo Stage Note (DB Lookup)</label>
+              <select id="waPhotoStageSelect">
+                <option value="">Select stage note...</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="waCustomMessage">Bill Summary / Message Notes</label>
+            <textarea id="waCustomMessage" placeholder="Invoice summary or inspection notes will appear here..."></textarea>
+          </div>
+
+          <div class="field">
+            <label for="memoryPhotoInput">Attach Photos from Device Camera / Gallery (Memory Only — Never Saved to DB)</label>
+            <input id="memoryPhotoInput" type="file" accept="image/*" capture="environment" multiple />
+            <small class="record-meta">
+              Images stay only in your device browser memory for preview and WhatsApp sharing, then are cleared from memory.
+            </small>
+          </div>
+
+          <div id="memoryPhotoStrip" class="memory-strip" aria-live="polite"></div>
+
+          <div class="btn-row">
+            <button type="submit" class="btn btn-primary">💬 Send on WhatsApp &amp; Log</button>
+            <button type="button" id="clearMemoryPhotosBtn" class="btn btn-danger">🗑️ Clear Memory Photos</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Recent WhatsApp Bill &amp; Photo Dispatch Logs</h2>
+          <button type="button" id="refreshWhatsappLogsBtn" class="btn btn-secondary">↻ Refresh Logs</button>
+        </div>
+
+        <div class="field-grid two-col">
+          <div class="field">
+            <label for="waLogKindFilter">Filter by Dispatch Type</label>
+            <select id="waLogKindFilter">
+              <option value="ALL">ALL</option>
+              <option value="BILL">BILL</option>
+              <option value="PHOTOS">PHOTOS</option>
+              <option value="BILL_AND_PHOTOS">BILL_AND_PHOTOS</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="waLogClientFilter">Filter by Client</label>
+            <select id="waLogClientFilter">
+              <option value="">All Clients</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="whatsappLogsList" class="record-list">
+          <div class="empty-state">
+            <span>No WhatsApp dispatches logged yet.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="app-footer">
+      <div><strong>Designed &amp; Developed by U3S Business Solution</strong></div>
+      <div>
+        <a href="https://www.u3swebdev.in" target="_blank" rel="noopener noreferrer">WWW.U3Swebdev.in</a>
+        &nbsp;|&nbsp;
+        <span>📞 / 💬 07992616555</span>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const state = {
+        theme: "light",
+        tenantId: "",
+        tenants: [],
+        vehicles: [],
+        jobCards: [],
+        jobCardItems: [],
+        clients: [],
+        invoices: [],
+        parts: [],
+        whatsappLogs: [],
+        memoryPhotos: [],
+        mediaStream: null,
+        scanFrameId: null,
+        detector: null,
+        activeScanTargetId: "serialNumberInput"
+      };
+
+      const el = {
+        themeToggleBtn: document.getElementById("themeToggleBtn"),
+        themeIcon: document.getElementById("themeIcon"),
+        themeLabel: document.getElementById("themeLabel"),
+        tenantSelect: document.getElementById("tenantSelect"),
+        operatorInput: document.getElementById("operatorInput"),
+        globalNotice: document.getElementById("globalNotice"),
+        tabs: Array.from(document.querySelectorAll(".nav-btn")),
+        panels: {
+          vehicles: document.getElementById("tab-vehicles"),
+          scanner: document.getElementById("tab-scanner"),
+          jobs: document.getElementById("tab-jobs"),
+          whatsapp: document.getElementById("tab-whatsapp")
+        },
+        vehicleSelect: document.getElementById("vehicleSelect"),
+        vehicleSearchInput: document.getElementById("vehicleSearchInput"),
+        vehicleProfileBox: document.getElementById("vehicleProfileBox"),
+        serviceHistoryList: document.getElementById("serviceHistoryList"),
+        refreshHistoryBtn: document.getElementById("refreshHistoryBtn"),
+        createClientForm: document.getElementById("createClientForm"),
+        clientNameInput: document.getElementById("clientNameInput"),
+        clientMobileInput: document.getElementById("clientMobileInput"),
+        clientWhatsappInput: document.getElementById("clientWhatsappInput"),
+        clientGstInput: document.getElementById("clientGstInput"),
+        clientAddressInput: document.getElementById("clientAddressInput"),
+        createVehicleForm: document.getElementById("createVehicleForm"),
+        vehClientSelect: document.getElementById("vehClientSelect"),
+        vehRegInput: document.getElementById("vehRegInput"),
+        vehMakeInput: document.getElementById("vehMakeInput"),
+        vehModelInput: document.getElementById("vehModelInput"),
+        vehFuelSelect: document.getElementById("vehFuelSelect"),
+        vehOdometerInput: document.getElementById("vehOdometerInput"),
+        softDeleteForm: document.getElementById("softDeleteForm"),
+        softDeleteTypeSelect: document.getElementById("softDeleteTypeSelect"),
+        softDeleteRecordSelect: document.getElementById("softDeleteRecordSelect"),
+        createPartForm: document.getElementById("createPartForm"),
+        partCodeInput: document.getElementById("partCodeInput"),
+        partNameInput: document.getElementById("partNameInput"),
+        partCategorySelect: document.getElementById("partCategorySelect"),
+        partUnitPriceInput: document.getElementById("partUnitPriceInput"),
+        partTaxRateInput: document.getElementById("partTaxRateInput"),
+        partReorderInput: document.getElementById("partReorderInput"),
+        scannerStatusBadge: document.getElementById("scannerStatusBadge"),
+        startCameraBtn: document.getElementById("startCameraBtn"),
+        stopCameraBtn: document.getElementById("stopCameraBtn"),
+        videoWrap: document.getElementById("videoWrap"),
+        barcodeVideo: document.getElementById("barcodeVideo"),
+        serialLookupForm: document.getElementById("serialLookupForm"),
+        serialNumberInput: document.getElementById("serialNumberInput"),
+        targetJobCardForPart: document.getElementById("targetJobCardForPart"),
+        issueSerialBtn: document.getElementById("issueSerialBtn"),
+        returnSerialBtn: document.getElementById("returnSerialBtn"),
+        scrapSerialBtn: document.getElementById("scrapSerialBtn"),
+        serialResultBox: document.getElementById("serialResultBox"),
+        inwardSerialForm: document.getElementById("inwardSerialForm"),
+        inwardPartSelect: document.getElementById("inwardPartSelect"),
+        inwardSerialInput: document.getElementById("inwardSerialInput"),
+        inwardWarrantyInput: document.getElementById("inwardWarrantyInput"),
+        inwardSymbologyInput: document.getElementById("inwardSymbologyInput"),
+        inspectJobCardSelect: document.getElementById("inspectJobCardSelect"),
+        refreshJobItemsBtn: document.getElementById("refreshJobItemsBtn"),
+        jobCardItemsList: document.getElementById("jobCardItemsList"),
+        createJobCardForm: document.getElementById("createJobCardForm"),
+        jcVehicleSelect: document.getElementById("jcVehicleSelect"),
+        jcNumberInput: document.getElementById("jcNumberInput"),
+        jcStageSelect: document.getElementById("jcStageSelect"),
+        jcOdometerInput: document.getElementById("jcOdometerInput"),
+        jcBayInput: document.getElementById("jcBayInput"),
+        jcLaborInput: document.getElementById("jcLaborInput"),
+        jcComplaintsInput: document.getElementById("jcComplaintsInput"),
+        updateJobCardForm: document.getElementById("updateJobCardForm"),
+        updJobCardSelect: document.getElementById("updJobCardSelect"),
+        updStageSelect: document.getElementById("updStageSelect"),
+        updOdometerOutInput: document.getElementById("updOdometerOutInput"),
+        updLaborInput: document.getElementById("updLaborInput"),
+        updWorkSummaryInput: document.getElementById("updWorkSummaryInput"),
+        updMarkClosedCheckbox: document.getElementById("updMarkClosedCheckbox"),
+        generateInvoiceForm: document.getElementById("generateInvoiceForm"),
+        invJobCardSelect: document.getElementById("invJobCardSelect"),
+        invNumberInput: document.getElementById("invNumberInput"),
+        invLaborTaxInput: document.getElementById("invLaborTaxInput"),
+        invDiscountInput: document.getElementById("invDiscountInput"),
+        recordPaymentForm: document.getElementById("recordPaymentForm"),
+        payInvoiceSelect: document.getElementById("payInvoiceSelect"),
+        payModeSelect: document.getElementById("payModeSelect"),
+        payAmountInput: document.getElementById("payAmountInput"),
+        payRefInput: document.getElementById("payRefInput"),
+        jobCardsList: document.getElementById("jobCardsList"),
+        invoicesList: document.getElementById("invoicesList"),
+        refreshJobsBtn: document.getElementById("refreshJobsBtn"),
+        whatsappDispatchForm: document.getElementById("whatsappDispatchForm"),
+        waClientSelect: document.getElementById("waClientSelect"),
+        waInvoiceSelect: document.getElementById("waInvoiceSelect"),
+        waRecipientInput: document.getElementById("waRecipientInput"),
+        waPhotoStageSelect: document.getElementById("waPhotoStageSelect"),
+        waCustomMessage: document.getElementById("waCustomMessage"),
+        memoryPhotoInput: document.getElementById("memoryPhotoInput"),
+        memoryPhotoStrip: document.getElementById("memoryPhotoStrip"),
+        clearMemoryPhotosBtn: document.getElementById("clearMemoryPhotosBtn"),
+        refreshWhatsappLogsBtn: document.getElementById("refreshWhatsappLogsBtn"),
+        waLogKindFilter: document.getElementById("waLogKindFilter"),
+        waLogClientFilter: document.getElementById("waLogClientFilter"),
+        whatsappLogsList: document.getElementById("whatsappLogsList")
+      };
+
+      function setNotice(text) {
+        el.globalNotice.textContent = text;
+      }
+
+      function escapeHtml(value) {
+        return String(value ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function applyTheme(theme) {
+        state.theme = theme === "dark" ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", state.theme);
+        if (state.theme === "dark") {
+          el.themeIcon.textContent = "☀️";
+          el.themeLabel.textContent = "Light Theme";
+        } else {
+          el.themeIcon.textContent = "🌙";
+          el.themeLabel.textContent = "Dark Theme";
+        }
+      }
+
+      el.themeToggleBtn.addEventListener("click", () => {
+        applyTheme(state.theme === "light" ? "dark" : "light");
+      });
+
+      function switchTab(tabName) {
+        el.tabs.forEach((btn) => {
+          btn.setAttribute("aria-selected", String(btn.dataset.tab === tabName));
+        });
+        Object.keys(el.panels).forEach((key) => {
+          el.panels[key].classList.toggle("active", key === tabName);
+        });
+        if (tabName !== "scanner") {
+          stopCamera();
+        }
+      }
+
+      el.tabs.forEach((btn) => {
+        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+      });
+
+      el.serialNumberInput.addEventListener("focus", () => {
+        state.activeScanTargetId = "serialNumberInput";
+      });
+      el.inwardSerialInput.addEventListener("focus", () => {
+        state.activeScanTargetId = "inwardSerialInput";
+      });
+
+      async function apiGet(path) {
+        const res = await fetch(path, { headers: { "Accept": "application/json" } });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json();
+      }
+
+      async function apiPost(path, payload) {
+        const res = await fetch(path, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.message || `HTTP ${res.status}`);
+        return data;
+      }
+
+      async function apiPatch(path, payload) {
+        const res = await fetch(path, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.message || `HTTP ${res.status}`);
+        return data;
+      }
+
+      async function loadTenants() {
+        try {
+          const data = await apiGet("/api/gms/tenants");
+          state.tenants = Array.isArray(data.items) ? data.items : [];
+          if (state.tenants.length === 0) {
+            el.tenantSelect.innerHTML = `<option value="">No active tenants found</option>`;
+            setNotice("No garage tenants configured yet in Neon PostgreSQL.");
+            return;
+          }
+          el.tenantSelect.innerHTML = state.tenants
+            .map((t) => `<option value="${escapeHtml(t.id)}">${escapeHtml(t.garage_name)}</option>`)
+            .join("");
+          state.tenantId = state.tenants[0].id;
+          el.tenantSelect.value = state.tenantId;
+          await loadTenantData();
+        } catch (err) {
+          el.tenantSelect.innerHTML = `<option value="">Connect backend API to load tenants</option>`;
+          setNotice(`Unable to load tenants: ${err.message}`);
+        }
+      }
+
+      el.tenantSelect.addEventListener("change", async (e) => {
+        state.tenantId = e.target.value;
+        await loadTenantData();
+      });
+
+      function buildWhatsappLogsUrl() {
+        const params = new URLSearchParams({ tenantId: state.tenantId });
+        const kindVal = el.waLogKindFilter.value;
+        const clientVal = el.waLogClientFilter.value;
+        if (kindVal && kindVal !== "ALL") {
+          params.set("dispatchKind", kindVal);
+        }
+        if (clientVal) {
+          params.set("clientId", clientVal);
+        }
+        return `/api/gms/whatsapp/logs?${params.toString()}`;
+      }
+
+      async function loadWhatsappLogsOnly() {
+        if (!state.tenantId) return;
+        try {
+          const waRes = await apiGet(buildWhatsappLogsUrl());
+          state.whatsappLogs = Array.isArray(waRes.items) ? waRes.items : [];
+          renderWhatsappLogs();
+        } catch (err) {
+          setNotice(`Could not load WhatsApp logs: ${err.message}`);
+        }
+      }
+
+      el.refreshWhatsappLogsBtn.addEventListener("click", loadWhatsappLogsOnly);
+      el.waLogKindFilter.addEventListener("change", loadWhatsappLogsOnly);
+      el.waLogClientFilter.addEventListener("change", loadWhatsappLogsOnly);
+
+      async function loadJobCardItems(jobCardId) {
+        if (!state.tenantId || !jobCardId) {
+          state.jobCardItems = [];
+          renderJobCardItems();
+          return;
+        }
+        try {
+          const res = await apiGet(
+            `/api/gms/job-cards/${encodeURIComponent(jobCardId)}/items?tenantId=${encodeURIComponent(state.tenantId)}`
+          );
+          state.jobCardItems = Array.isArray(res.items) ? res.items : [];
+          renderJobCardItems();
+        } catch (err) {
+          el.jobCardItemsList.innerHTML = `<div class="empty-state"><span>Could not load items: ${escapeHtml(err.message)}</span></div>`;
+        }
+      }
+
+      function renderJobCardItems() {
+        const selectedJob = state.jobCards.find((jc) => String(jc.id) === String(el.inspectJobCardSelect.value));
+        const laborAmt = selectedJob ? Number(selectedJob.labor_amount || 0) : 0;
+
+        if (!selectedJob) {
+          el.jobCardItemsList.innerHTML = `<div class="empty-state"><span>Select a job card to inspect issued parts, serials, and labor lines.</span></div>`;
+          return;
+        }
+
+        const partsHtml = state.jobCardItems.length === 0
+          ? `<div class="empty-state"><span>No part line items issued yet.</span></div>`
+          : state.jobCardItems
+              .map((it) => `
+                <article class="record-item">
+                  <div class="record-top">
+                    <span class="record-title">${escapeHtml(it.description)}</span>
+                    <span class="badge badge-ok">${escapeHtml(it.item_type)}</span>
+                  </div>
+                  <div class="record-meta">Qty: ${escapeHtml(it.quantity)} | Rate: ₹${escapeHtml(it.unit_rate)} | Tax: ${escapeHtml(it.tax_rate_percent)}% | Line Total: ₹${escapeHtml(it.line_total)}</div>
+                </article>
+              `)
+              .join("");
+
+        el.jobCardItemsList.innerHTML = `
+          <article class="record-item">
+            <div class="record-top">
+              <span class="record-title">Job Card Labor / Service Charge</span>
+              <span class="badge badge-warn">LABOR</span>
+            </div>
+            <div class="record-meta">Recorded Labor Amount on Job #${escapeHtml(selectedJob.job_card_number)}: ₹${escapeHtml(laborAmt.toFixed(2))}</div>
+          </article>
+          ${partsHtml}
+        `;
+      }
+
+      el.inspectJobCardSelect.addEventListener("change", (e) => loadJobCardItems(e.target.value));
+      el.refreshJobItemsBtn.addEventListener("click", () => loadJobCardItems(el.inspectJobCardSelect.value));
+
+      async function loadTenantData() {
+        if (!state.tenantId) return;
+        const tid = encodeURIComponent(state.tenantId);
+        setNotice("Loading live records and lookups from Neon PostgreSQL...");
+
+        try {
+          const [vehRes, jobRes, cliRes, invRes, partRes, waRes, stageRes, fuelRes, jobStageRes, payModeRes, catRes] = await Promise.all([
+            apiGet(`/api/gms/vehicles?tenantId=${tid}`),
+            apiGet(`/api/gms/job-cards?tenantId=${tid}`),
+            apiGet(`/api/gms/clients?tenantId=${tid}`),
+            apiGet(`/api/gms/invoices?tenantId=${tid}`),
+            apiGet(`/api/gms/parts?tenantId=${tid}`),
+            apiGet(buildWhatsappLogsUrl()),
+            apiGet(`/api/gms/lookups?tenantId=${tid}&group=PHOTO_STAGE`),
+            apiGet(`/api/gms/lookups?tenantId=${tid}&group=FUEL_TYPE`),
+            apiGet(`/api/gms/lookups?tenantId=${tid}&group=JOB_STAGE`),
+            apiGet(`/api/gms/lookups?tenantId=${tid}&group=PAYMENT_MODE`),
+            apiGet(`/api/gms/lookups?tenantId=${tid}&group=PART_CATEGORY`)
+          ]);
+
+          state.vehicles = Array.isArray(vehRes.items) ? vehRes.items : [];
+          state.jobCards = Array.isArray(jobRes.items) ? jobRes.items : [];
+          state.clients = Array.isArray(cliRes.items) ? cliRes.items : [];
+          state.invoices = Array.isArray(invRes.items) ? invRes.items : [];
+          state.parts = Array.isArray(partRes.items) ? partRes.items : [];
+          state.whatsappLogs = Array.isArray(waRes.items) ? waRes.items : [];
+
+          renderVehicleOptions();
+          renderFormSelectors(
+            Array.isArray(fuelRes.items) ? fuelRes.items : [],
+            Array.isArray(jobStageRes.items) ? jobStageRes.items : [],
+            Array.isArray(payModeRes.items) ? payModeRes.items : [],
+            Array.isArray(catRes.items) ? catRes.items : []
+          );
+          renderSoftDeleteOptions();
+          renderJobCards();
+          renderInvoices();
+          renderWhatsappSelectors(Array.isArray(stageRes.items) ? stageRes.items : []);
+          renderWhatsappLogs();
+
+          const activeInspectId = el.inspectJobCardSelect.value || (state.jobCards[0]?.id || "");
+          if (activeInspectId) {
+            el.inspectJobCardSelect.value = activeInspectId;
+            await loadJobCardItems(activeInspectId);
+          } else {
+            renderJobCardItems();
+          }
+
+          setNotice("Synced with Neon PostgreSQL.");
+        } catch (err) {
+          setNotice(`Sync issue: ${err.message}`);
+        }
+      }
+
+      function renderFormSelectors(fuelLookups, jobStageLookups, paymentModeLookups, categoryLookups) {
+        el.vehClientSelect.innerHTML =
+          `<option value="">Select client...</option>` +
+          state.clients
+            .map((c) => `<option value="${escapeHtml(c.id)}">${escapeHtml(c.full_name)} (${escapeHtml(c.whatsapp_number)})</option>`)
+            .join("");
+
+        el.vehFuelSelect.innerHTML =
+          `<option value="">Select fuel type...</option>` +
+          fuelLookups
+            .map((f) => `<option value="${escapeHtml(f.lookup_code)}">${escapeHtml(f.lookup_label)}</option>`)
+            .join("");
+
+        el.partCategorySelect.innerHTML =
+          `<option value="">Select category...</option>` +
+          categoryLookups
+            .map((c) => `<option value="${escapeHtml(c.lookup_code)}">${escapeHtml(c.lookup_label)}</option>`)
+            .join("");
+
+        el.jcVehicleSelect.innerHTML =
+          `<option value="">Select vehicle...</option>` +
+          state.vehicles
+            .map((v) => `<option value="${escapeHtml(v.id)}">${escapeHtml(v.registration_number)} — ${escapeHtml(v.make_name)} ${escapeHtml(v.model_name)}</option>`)
+            .join("");
+
+        const stageOptionsHtml =
+          `<option value="">Select stage...</option>` +
+          jobStageLookups
+            .map((s) => `<option value="${escapeHtml(s.lookup_code)}">${escapeHtml(s.lookup_label)}</option>`)
+            .join("");
+
+        el.jcStageSelect.innerHTML = stageOptionsHtml;
+        el.updStageSelect.innerHTML = stageOptionsHtml;
+
+        const jobCardOptionsHtml =
+          `<option value="">Select job card...</option>` +
+          state.jobCards
+            .map((jc) => `<option value="${escapeHtml(jc.id)}">${escapeHtml(jc.job_card_number)} — ${escapeHtml(jc.registration_number || "")} (${escapeHtml(jc.stage_code)})</option>`)
+            .join("");
+
+        const prevInspectVal = el.inspectJobCardSelect.value;
+        el.inspectJobCardSelect.innerHTML = jobCardOptionsHtml;
+        if (prevInspectVal && state.jobCards.some((jc) => String(jc.id) === String(prevInspectVal))) {
+          el.inspectJobCardSelect.value = prevInspectVal;
+        }
+
+        el.updJobCardSelect.innerHTML = jobCardOptionsHtml;
+        el.invJobCardSelect.innerHTML = jobCardOptionsHtml;
+
+        el.targetJobCardForPart.innerHTML =
+          `<option value="">Lookup only / Select job card to issue</option>` +
+          state.jobCards
+            .map((jc) => `<option value="${escapeHtml(jc.id)}">${escapeHtml(jc.job_card_number)} — ${escapeHtml(jc.registration_number || "")} (${escapeHtml(jc.stage_code)})</option>`)
+            .join("");
+
+        el.inwardPartSelect.innerHTML =
+          `<option value="">Select spare part...</option>` +
+          state.parts
+            .map((p) => `<option value="${escapeHtml(p.id)}">${escapeHtml(p.part_code)} — ${escapeHtml(p.part_name)} (Stock: ${escapeHtml(p.stock_on_hand)})</option>`)
+            .join("");
+
+        el.payInvoiceSelect.innerHTML =
+          `<option value="">Select invoice...</option>` +
+          state.invoices
+            .map((inv) => `<option value="${escapeHtml(inv.id)}" data-due="${escapeHtml(inv.balance_due)}">Bill #${escapeHtml(inv.invoice_number)} — Due: ₹${escapeHtml(inv.balance_due)} / ₹${escapeHtml(inv.grand_total)} (${escapeHtml(inv.payment_status)})</option>`)
+            .join("");
+
+        el.payModeSelect.innerHTML =
+          `<option value="">Select payment mode...</option>` +
+          paymentModeLookups
+            .map((m) => `<option value="${escapeHtml(m.lookup_code)}">${escapeHtml(m.lookup_label)}</option>`)
+            .join("");
+      }
+
+      function renderSoftDeleteOptions() {
+        const typeVal = el.softDeleteTypeSelect.value;
+        if (typeVal === "client") {
+          el.softDeleteRecordSelect.innerHTML =
+            `<option value="">Select client...</option>` +
+            state.clients
+              .map((c) => `<option value="${escapeHtml(c.id)}">${escapeHtml(c.full_name)} (${escapeHtml(c.whatsapp_number)})</option>`)
+              .join("");
+        } else if (typeVal === "vehicle") {
+          el.softDeleteRecordSelect.innerHTML =
+            `<option value="">Select vehicle...</option>` +
+            state.vehicles
+              .map((v) => `<option value="${escapeHtml(v.id)}">${escapeHtml(v.registration_number)} — ${escapeHtml(v.make_name)} ${escapeHtml(v.model_name)}</option>`)
+              .join("");
+        } else {
+          el.softDeleteRecordSelect.innerHTML =
+            `<option value="">Select job card...</option>` +
+            state.jobCards
+              .map((jc) => `<option value="${escapeHtml(jc.id)}">#${escapeHtml(jc.job_card_number)} — ${escapeHtml(jc.registration_number || "")}</option>`)
+              .join("");
+        }
+      }
+
+      el.softDeleteTypeSelect.addEventListener("change", renderSoftDeleteOptions);
+
+      el.softDeleteForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const actor = el.operatorInput.value.trim();
+        const entityType = el.softDeleteTypeSelect.value;
+        const entityId = el.softDeleteRecordSelect.value;
+        if (!state.tenantId || !entityId || !actor) {
+          setNotice("Select a record type, active record, and enter operator name before soft-deleting.");
+          return;
+        }
+        try {
+          await apiPost("/api/gms/soft-delete", {
+            tenantId: state.tenantId,
+            entityType,
+            entityId,
+            updatedBy: actor
+          });
+          setNotice("Record soft-deleted (is_active = false, deleted_at = now()).");
+          await loadTenantData();
+        } catch (err) {
+          setNotice(`Soft-delete failed: ${err.message}`);
+        }
+      });
+
+      el.payInvoiceSelect.addEventListener("change", () => {
+        const opt = el.payInvoiceSelect.selectedOptions[0];
+        if (opt && opt.dataset.due !== undefined && opt.dataset.due !== "") {
+          el.payAmountInput.value = opt.dataset.due;
+        }
+      });
+
+      function renderVehicleOptions() {
+        const q = el.vehicleSearchInput.value.trim().toLowerCase();
+        const filtered = state.vehicles.filter((v) => {
+          if (!q) return true;
+          const hay = `${v.registration_number || ""} ${v.make_name || ""} ${v.model_name || ""} ${v.client_name || ""} ${v.whatsapp_number || ""}`.toLowerCase();
+          return hay.includes(q);
+        });
+
+        if (filtered.length === 0) {
+          el.vehicleSelect.innerHTML = `<option value="">No matching vehicles</option>`;
+          el.vehicleProfileBox.innerHTML = `No vehicles match the current filter.`;
+          el.serviceHistoryList.innerHTML = `<div class="empty-state"><span>No vehicle service history to display.</span></div>`;
+          return;
+        }
+
+        el.vehicleSelect.innerHTML = filtered
+          .map((v) => `<option value="${escapeHtml(v.id)}">${escapeHtml(v.registration_number)} — ${escapeHtml(v.make_name)} ${escapeHtml(v.model_name)} (${escapeHtml(v.client_name || "")})</option>`)
+          .join("");
+
+        renderSelectedVehicleHistory(filtered[0].id);
+      }
+
+      async function renderSelectedVehicleHistory(vehicleId) {
+        const veh = state.vehicles.find((v) => String(v.id) === String(vehicleId));
+        if (!veh) return;
+
+        el.vehicleProfileBox.innerHTML = `
+          <div><strong>${escapeHtml(veh.registration_number)}</strong> • ${escapeHtml(veh.make_name)} ${escapeHtml(veh.model_name)} (${escapeHtml(veh.fuel_type || "")})</div>
+          <div class="record-meta">Owner: ${escapeHtml(veh.client_name || "-")} | WhatsApp: ${escapeHtml(veh.whatsapp_number || "-")} | Last Odometer: ${escapeHtml(veh.last_odometer_km ?? 0)} km</div>
+        `;
+
+        try {
+          const res = await apiGet(`/api/gms/vehicles/${encodeURIComponent(veh.id)}/history?tenantId=${encodeURIComponent(state.tenantId)}`);
+          const visits = Array.isArray(res.items) ? res.items : [];
+          if (visits.length === 0) {
+            el.serviceHistoryList.innerHTML = `<div class="empty-state"><span>No past service visits recorded for this vehicle.</span></div>`;
+            return;
+          }
+          el.serviceHistoryList.innerHTML = visits
+            .map((jc) => `
+              <article class="record-item">
+                <div class="record-top">
+                  <span class="record-title">Job #${escapeHtml(jc.job_card_number)}</span>
+                  <span class="badge badge-ok">${escapeHtml(jc.stage_code)}</span>
+                </div>
+                <div class="record-meta">Odo In: ${escapeHtml(jc.odometer_in_km)} km${jc.odometer_out_km != null ? ` | Odo Out: ${escapeHtml(jc.odometer_out_km)} km` : ""} | Mechanic/Bay: ${escapeHtml(jc.bay_or_mechanic || "-")}</div>
+                <div class="record-meta">Work: ${escapeHtml(jc.work_summary || jc.customer_complaints || "Service visit")}</div>
+              </article>
+            `)
+            .join("");
+        } catch (err) {
+          el.serviceHistoryList.innerHTML = `<div class="empty-state"><span>Could not load history: ${escapeHtml(err.message)}</span></div>`;
+        }
+      }
+
+      el.vehicleSelect.addEventListener("change", (e) => renderSelectedVehicleHistory(e.target.value));
+      el.vehicleSearchInput.addEventListener("input", renderVehicleOptions);
+      el.refreshHistoryBtn.addEventListener("click", loadTenantData);
+      el.refreshJobsBtn.addEventListener("click", loadTenantData);
+
+      el.createClientForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const actor = el.operatorInput.value.trim();
+        if (!state.tenantId || !actor) {
+          setNotice("Select a garage tenant and enter operator name first.");
+          return;
+        }
+        try {
+          await apiPost("/api/gms/clients", {
+            tenantId: state.tenantId,
+            fullName: el.clientNameInput.value,
+            mobileNumber: el.clientMobileInput.value,
+            whatsappNumber: el.clientWhatsappInput.value,
+            gstin: el.clientGstInput.value,
+            billingAddress: el.clientAddressInput.value,
+            createdBy: actor
+          });
+          el.createClientForm.reset();
+          setNotice("Client saved to Neon PostgreSQL.");
+          await loadTenantData();
+        } catch (err) {
+          setNotice(`Could not save client: ${err.message}`);
+        }
+      });
+
+      el.createVehicleForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const actor = el.operatorInput.value.trim();
+        if (!state.tenantId || !actor) {
+          setNotice("Select a garage tenant and enter operator name first.");
+          return;
+        }
+        try {
+          await apiPost("/api/gms/vehicles", {
+            tenantId: state.tenantId,
+            clientId: el.vehClientSelect.value,
+            registrationNumber: el.vehRegInput.value,
+            makeName: el.vehMakeInput.value,
+            modelName: el.vehModelInput.value,
+            fuelType: el.vehFuelSelect.value,
+            lastOdometerKm: el.vehOdometerInput.value,
+            createdBy: actor
+          });
+          el.createVehicleForm.reset();
+          setNotice("Vehicle saved to Neon PostgreSQL.");
+          await loadTenantData();
+        } catch (err) {
+          setNotice(`Could not save vehicle: ${err.message}`);
+        }
+      });
+
+      el.createPartForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const actor = el.operatorInput.value.trim();
+        if (!state.tenantId || !actor) {
+          setNotice("Select a garage tenant and enter operator name first.");
+          return;
+        }
+        try {
+          await apiPost("/api/gms/parts", {
+            tenantId: state.tenantId,
+            partCode: el.partCodeInput.value,
+            partName: el.partNameInput.value,
+            categoryName: el.partCategorySelect.value,
+            unitPrice: el.partUnitPriceInput.value,
+            taxRatePercent: el.partTaxRateInput.value,
+            reorderLevel: el.partReorderInput.value,
+            createdBy: actor
+          });
+          el.createPartForm.reset();
+          el.partTaxRateInput.value = "0";
+          el.partReorderInput.value = "0";
+          setNotice("Spare part saved to Neon PostgreSQL.");
+          await loadTenantData();
+        } catch (err) {
+          setNotice(`Could not save spare part: ${err.message}`);
+        }
+      });
+
+      el.createJobCardForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const actor = el.operatorInput.value.trim();
+        if (!state.tenantId || !actor) {
+          setNotice("Select a garage tenant and enter operator name first.");
+          return;
+        }
+        try {
+          await apiPost("/api/gms/job-cards", {
+            tenantId: state.tenantId,
+            vehicleId: el.jcVehicleSelect.value,
+            jobCardNumber: el.jcNumberInput.value,
+            stageCode: el.jcStageSelect.value,
+            odometerInKm: el.jcOdometerInput.value,
+            bayOrMechanic: el.jcBayInput.value,
+            laborAmount: el.jcLaborInput.value,
+            customerComplaints: el.jcComplaintsInput.value,
+            createdBy: actor
+          });
+          el.createJobCardForm.reset();
+          setNotice("Job card opened and synced.");
+          await loadTenantData();
+        } catch (err) {
+          setNotice(`Could not open job card: ${err.message}`);
+        }
+      });
+
+      el.updateJobCardForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const actor = el.operatorInput.value.trim();
+        const jobCardId = el.updJobCardSelect.value;
+        if (!state.tenantId || !jobCardId || !actor) {
+          setNotice("Select a job card, stage, and enter operator name first.");
+          return;
+        }
+        try {
+          await apiPatch(`/api/gms/job-cards/${encodeURIComponent(jobCardId)}`, {
+            tenantId: state.tenantId,
+            stageCode: el.updStageSelect.value,
+            odometerOutKm: el.updOdometerOutInput.value,
+            laborAmount: el.updLaborInput.value,
+            workSummary: el.updWorkSummaryInput.value,
+            markClosed: el.updMarkClosedCheckbox.checked,
+            updatedBy: actor
+          });
+          el.updOdometerOutInput.value = "";
+          el.updLaborInput.value = "";
+          el.updWorkSummaryInput.value = "";
+          el.updMarkClosedCheckbox.checked = false;
+          setNotice("Job card updated in Neon PostgreSQL.");
+          await loadTenantData();
+        } catch (err) {
+          setNotice(`Could not update job card: ${err.message}`);
+        }
+      });
+
+      el.generateInvoiceForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const actor = el.operatorInput.value.trim();
+        if (!state.tenantId || !actor) {
+          setNotice("Select a garage tenant and enter operator name first.");
+          return;
+        }
+        try {
+          const res = await apiPost("/api/gms/invoices/generate", {
+            tenantId: state.tenantId,
+            jobCardId: el.invJobCardSelect.value,
+            invoiceNumber: el.invNumberInput.value,
+            laborTaxPercent: el.invLaborTaxInput.value,
+            discountAmount: el.invDiscountInput.value,
+            createdBy: actor
+          });
+          el.invNumberInput.value = "";
+          setNotice(`Invoice ${res.item?.invoice_number || ""} generated. Total: ₹${res.item?.grand_total ?? 0}.`);
+          await loadTenantData();
+        } catch (err) {
+          setNotice(`Could not generate invoice: ${err.message}`);
+        }
+      });
+
+      el.recordPaymentForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const actor = el.operatorInput.value.trim();
+        if (!state.tenantId || !actor) {
+          setNotice("Select a garage tenant and enter operator name first.");
+          return;
+        }
+        try {
+          const res = await apiPost("/api/gms/payments", {
+            tenantId: state.tenantId,
+            invoiceId: el.payInvoiceSelect.value,
+            paymentMode: el.payModeSelect.value,
+            amountReceived: el.payAmountInput.value,
+            transactionRef: el.payRefInput.value,
+            createdBy: actor
+          });
+          el.payAmountInput.value = "";
+          el.payRefInput.value = "";
+          setNotice(`Payment recorded. Remaining balance due: ₹${res.invoice?.balance_due ?? 0} (${res.invoice?.payment_status || ""}).`);
+          await loadTenantData();
+        } catch (err) {
+          setNotice(`Could not record payment: ${err.message}`);
+        }
+      });
+
+      function renderJobCards() {
+        if (state.jobCards.length === 0) {
+          el.jobCardsList.innerHTML = `<div class="empty-state"><span>No active job cards found.</span></div>`;
+          return;
+        }
+
+        el.jobCardsList.innerHTML = state.jobCards
+          .map((jc) => `
+            <article class="record-item">
+              <div class="record-top">
+                <span class="record-title">#${escapeHtml(jc.job_card_number)} • ${escapeHtml(jc.registration_number || "")}</span>
+                <span class="badge badge-warn">${escapeHtml(jc.stage_code)}</span>
+              </div>
+              <div class="record-meta">Client: ${escapeHtml(jc.client_name || "-")} | Bay/Tech: ${escapeHtml(jc.bay_or_mechanic || "-")} | Labor: ₹${escapeHtml(jc.labor_amount ?? 0)}</div>
+              <div class="record-meta">${escapeHtml(jc.work_summary || jc.customer_complaints || "")}</div>
+            </article>
+          `)
+          .join("");
+      }
+
+      function renderInvoices() {
+        if (state.invoices.length === 0) {
+          el.invoicesList.innerHTML = `<div class="empty-state"><span>No invoices generated yet.</span></div>`;
+          return;
+        }
+
+        el.invoicesList.innerHTML = state.invoices
+          .map((inv) => {
+            const badgeClass = inv.payment_status === "PAID" ? "badge-ok" : "badge-warn";
+            return `
+              <article class="record-item">
+                <div class="record-top">
+                  <span class="record-title">Bill #${escapeHtml(inv.invoice_number)} • ${escapeHtml(inv.registration_number || "")}</span>
+                  <span class="badge ${badgeClass}">${escapeHtml(inv.payment_status)}</span>
+                </div>
+                <div class="record-meta">Client: ${escapeHtml(inv.client_name || "-")} | Total: ₹${escapeHtml(inv.grand_total)} | Paid: ₹${escapeHtml(inv.paid_amount)} | Balance Due: ₹${escapeHtml(inv.balance_due)}</div>
+              </article>
+            `;
+          })
+          .join("");
+      }
+
+      async function startCamera() {
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          el.scannerStatusBadge.textContent = "Camera Unavailable";
+          el.scannerStatusBadge.className = "badge badge-err";
+          setNotice("Camera API not supported on this browser; enter the serial number manually.");
+          return;
+        }
+
+        try {
+          state.mediaStream = await navigator.mediaDevices.getUserMedia({
+            video: { facingMode: { ideal: "environment" } },
+            audio: false
+          });
+          el.barcodeVideo.srcObject = state.mediaStream;
+          await el.barcodeVideo.play();
+          el.videoWrap.classList.add("active");
+          el.startCameraBtn.disabled = true;
+          el.stopCameraBtn.disabled = false;
+          el.scannerStatusBadge.textContent = "Scanning...";
+          el.scannerStatusBadge.className = "badge badge-ok";
+
+          if ("BarcodeDetector" in window) {
+            state.detector = new window.BarcodeDetector({
+              formats: ["code_128", "code_39", "ean_13", "ean_8", "upc_a", "upc_e", "qr_code", "data_matrix"]
+            });
+            scanLoop();
+          } else {
+            setNotice("Camera active. Enter or confirm the serial barcode in the field below.");
+          }
+        } catch (err) {
+          el.scannerStatusBadge.textContent = "Permission Denied";
+          el.scannerStatusBadge.className = "badge badge-err";
+          setNotice(`Camera error: ${err.message}. You can enter the serial number manually.`);
+        }
+      }
+
+      async function scanLoop() {
+        if (!state.detector || !state.mediaStream) return;
+        try {
+          if (el.barcodeVideo.readyState >= 2) {
+            const barcodes = await state.detector.detect(el.barcodeVideo);
+            if (barcodes && barcodes.length > 0 && barcodes[0].rawValue) {
+              const code = barcodes[0].rawValue.trim();
+              const targetInput = document.getElementById(state.activeScanTargetId) || el.serialNumberInput;
+              targetInput.value = code;
+              stopCamera();
+              if (targetInput.id === "serialNumberInput") {
+                await lookupSerial(code);
+              } else {
+                setNotice(`Scanned ${code} into inward serial field.`);
+              }
+              return;
+            }
+          }
+        } catch (_) {}
+        state.scanFrameId = requestAnimationFrame(scanLoop);
+      }
+
+      function stopCamera() {
+        if (state.scanFrameId) {
+          cancelAnimationFrame(state.scanFrameId);
+          state.scanFrameId = null;
+        }
+        if (state.mediaStream) {
+          state.mediaStream.getTracks().forEach((track) => track.stop());
+          state.mediaStream = null;
+        }
+        el.barcodeVideo.srcObject = null;
+        el.videoWrap.classList.remove("active");
+        el.startCameraBtn.disabled = false;
+        el.stopCameraBtn.disabled = true;
+        el.scannerStatusBadge.textContent = "Camera Idle";
+        el.scannerStatusBadge.className = "badge badge-warn";
+      }
+
+      async function lookupSerial(serialValue) {
+        const cleanSerial = String(serialValue || "").trim();
+        if (!cleanSerial || !state.tenantId) return;
+        try {
+          const data = await apiGet(
+            `/api/gms/serials/lookup?tenantId=${encodeURIComponent(state.tenantId)}&serialNumber=${encodeURIComponent(cleanSerial)}`
+          );
+          const item = data.item;
+          if (!item) {
+            el.serialResultBox.innerHTML = `Serial <strong>${escapeHtml(cleanSerial)}</strong> not found.`;
+            return;
+          }
+          el.serialResultBox.innerHTML = `
+            <div><strong>${escapeHtml(item.part_name)}</strong> (${escapeHtml(item.part_code)})</div>
+            <div class="record-meta">Serial: <strong>${escapeHtml(item.serial_number)}</strong> | Status: <span class="badge badge-ok">${escapeHtml(item.serial_status)}</span> | Stock: ${escapeHtml(item.stock_on_hand)}</div>
+            <div class="record-meta">Rate: ₹${escapeHtml(item.unit_price)} + ${escapeHtml(item.tax_rate_percent)}% tax | Warranty: ${escapeHtml(item.warranty_months)} mo</div>
+          `;
+        } catch (err) {
+          el.serialResultBox.innerHTML = `Lookup failed: ${escapeHtml(err.message)}`;
+        }
+      }
+
+      async function applySerialDisposition(dispositionKind) {
+        const serialNumber = el.serialNumberInput.value.trim();
+        const actor = el.operatorInput.value.trim();
+        if (!state.tenantId || !serialNumber || !actor) {
+          setNotice("Enter/scan a serial number and enter operator name first.");
+          return;
+        }
+        try {
+          const res = await apiPost("/api/gms/serials/disposition", {
+            tenantId: state.tenantId,
+            serialNumber,
+            disposition: dispositionKind,
+            updatedBy: actor
+          });
+          setNotice(`Serial ${serialNumber} marked ${res.item?.serial_status || dispositionKind}. Stock on hand: ${res.item?.stock_on_hand ?? "updated"}.`);
+          await lookupSerial(serialNumber);
+          await loadTenantData();
+        } catch (err) {
+          setNotice(`Could not process ${dispositionKind}: ${err.message}`);
+        }
+      }
+
+      el.startCameraBtn.addEventListener("click", startCamera);
+      el.stopCameraBtn.addEventListener("click", stopCamera);
+
+      el.serialLookupForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        await lookupSerial(el.serialNumberInput.value);
+      });
+
+      el.issueSerialBtn.addEventListener("click", async () => {
+        const serialNumber = el.serialNumberInput.value.trim();
+        const jobCardId = el.targetJobCardForPart.value;
+        const actor = el.operatorInput.value.trim();
+        if (!state.tenantId || !serialNumber || !jobCardId || !actor) {
+          setNotice("Select a job card, enter a serial number, and enter operator name before issuing.");
+          return;
+        }
+        try {
+          await apiPost("/api/gms/serials/issue", {
+            tenantId: state.tenantId,
+            jobCardId,
+            serialNumber,
+            createdBy: actor
+          });
+          setNotice(`Serial ${serialNumber} issued to job card.`);
+          await lookupSerial(serialNumber);
+          await loadTenantData();
+        } catch (err) {
+          setNotice(`Could not issue serial: ${err.message}`);
+        }
+      });
+
+      el.returnSerialBtn.addEventListener("click", () => applySerialDisposition("RETURN"));
+      el.scrapSerialBtn.addEventListener("click", () => applySerialDisposition("SCRAPPED"));
+
+      el.inwardSerialForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const actor = el.operatorInput.value.trim();
+        if (!state.tenantId || !actor) {
+          setNotice("Select a garage tenant and enter operator name first.");
+          return;
+        }
+        try {
+          const res = await apiPost("/api/gms/serials/inward", {
+            tenantId: state.tenantId,
+            partId: el.inwardPartSelect.value,
+            serialNumber: el.inwardSerialInput.value,
+            warrantyMonths: el.inwardWarrantyInput.value,
+            barcodeSymbology: el.inwardSymbologyInput.value,
+            createdBy: actor
+          });
+          el.inwardSerialInput.value = "";
+          setNotice(`Inward serial saved. Current stock on hand: ${res.stockOnHand ?? "updated"}.`);
+          await loadTenantData();
+        } catch (err) {
+          setNotice(`Could not save inward serial: ${err.message}`);
+        }
+      });
+
+      function renderWhatsappSelectors(stages) {
+        const prevClientFilter = el.waLogClientFilter.value;
+
+        el.waClientSelect.innerHTML =
+          `<option value="">Select client...</option>` +
+          state.clients
+            .map((c) => `<option value="${escapeHtml(c.id)}" data-wa="${escapeHtml(c.whatsapp_number || "")}">${escapeHtml(c.full_name)} (${escapeHtml(c.whatsapp_number || "")})</option>`)
+            .join("");
+
+        el.waLogClientFilter.innerHTML =
+          `<option value="">All Clients</option>` +
+          state.clients
+            .map((c) => `<option value="${escapeHtml(c.id)}">${escapeHtml(c.full_name)} (${escapeHtml(c.whatsapp_number || "")})</option>`)
+            .join("");
+
+        if (prevClientFilter && state.clients.some((c) => String(c.id) === String(prevClientFilter))) {
+          el.waLogClientFilter.value = prevClientFilter;
+        }
+
+        el.waInvoiceSelect.innerHTML =
+          `<option value="">Select invoice (optional if sending photos only)</option>` +
+          state.invoices
+            .map((inv) => `<option value="${escapeHtml(inv.id)}" data-summary="Bill #${escapeHtml(inv.invoice_number)} | Total: ₹${escapeHtml(inv.grand_total)} | Balance: ₹${escapeHtml(inv.balance_due)}">Bill #${escapeHtml(inv.invoice_number)} — ₹${escapeHtml(inv.grand_total)} (Due: ₹${escapeHtml(inv.balance_due)})</option>`)
+            .join("");
+
+        el.waPhotoStageSelect.innerHTML =
+          `<option value="">Select photo stage...</option>` +
+          stages
+            .map((st) => `<option value="${escapeHtml(st.lookup_code)}">${escapeHtml(st.lookup_label)}</option>`)
+            .join("");
+      }
+
+      function renderWhatsappLogs() {
+        if (state.whatsappLogs.length === 0) {
+          el.whatsappLogsList.innerHTML = `<div class="empty-state"><span>No WhatsApp dispatches match the selected filter.</span></div>`;
+          return;
+        }
+
+        el.whatsappLogsList.innerHTML = state.whatsappLogs
+          .map((log) => {
+            const whenText = log.sent_at ? new Date(log.sent_at).toLocaleString() : "";
+            return `
+              <article class="record-item">
+                <div class="record-top">
+                  <span class="record-title">${escapeHtml(log.client_name || "Client")} (${escapeHtml(log.recipient_whatsapp)})</span>
+                  <span class="badge badge-ok">${escapeHtml(log.dispatch_kind)}</span>
+                </div>
+                <div class="record-meta">
+                  Photos Sent: ${escapeHtml(log.photo_count_sent ?? 0)}
+                  ${log.invoice_number ? ` | Bill #${escapeHtml(log.invoice_number)}` : ""}
+                  ${whenText ? ` | ${escapeHtml(whenText)}` : ""}
+                </div>
+                <div class="record-meta">${escapeHtml(log.message_summary || "")}</div>
+              </article>
+            `;
+          })
+          .join("");
+      }
+
+      el.waClientSelect.addEventListener("change", () => {
+        const opt = el.waClientSelect.selectedOptions[0];
+        if (opt && opt.dataset.wa) {
+          el.waRecipientInput.value = opt.dataset.wa.replace(/[^\d]/g, "");
+        }
+      });
+
+      el.waInvoiceSelect.addEventListener("change", () => {
+        const opt = el.waInvoiceSelect.selectedOptions[0];
+        if (opt && opt.dataset.summary) {
+          el.waCustomMessage.value = opt.dataset.summary;
+        }
+      });
+
+      function clearMemoryPhotos() {
+        state.memoryPhotos.forEach((p) => {
+          if (p.url) URL.revokeObjectURL(p.url);
+        });
+        state.memoryPhotos = [];
+        el.memoryPhotoInput.value = "";
+        renderMemoryPhotoStrip();
+      }
+
+      function renderMemoryPhotoStrip() {
+        if (state.memoryPhotos.length === 0) {
+          el.memoryPhotoStrip.innerHTML = "";
+          return;
+        }
+        el.memoryPhotoStrip.innerHTML = state.memoryPhotos
+          .map((p) => `
+            <div class="memory-thumb">
+              <img src="${p.url}" alt="${escapeHtml(p.name)}" />
+              <span class="memory-caption">${escapeHtml(p.name)} (${p.sizeKb} KB)</span>
+            </div>
+          `)
+          .join("");
+      }
+
+      el.memoryPhotoInput.addEventListener("change", () => {
+        clearMemoryPhotos();
+        const files = Array.from(el.memoryPhotoInput.files || []);
+        state.memoryPhotos = files.map((file, idx) => ({
+          id: `${Date.now()}-${idx}`,
+          file,
+          url: URL.createObjectURL(file),
+          name: file.name,
+          sizeKb: Math.max(1, Math.round(file.size / 1024))
+        }));
+        renderMemoryPhotoStrip();
+      });
+
+      el.clearMemoryPhotosBtn.addEventListener("click", clearMemoryPhotos);
+
+      el.whatsappDispatchForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const phone = el.waRecipientInput.value.replace(/[^\d]/g, "");
+        const clientId = el.waClientSelect.value;
+        const invoiceId = el.waInvoiceSelect.value || null;
+        const stageLabel = el.waPhotoStageSelect.selectedOptions[0]?.textContent || "";
+        const bodyText = el.waCustomMessage.value.trim();
+        const photoCount = state.memoryPhotos.length;
+        const actor = el.operatorInput.value.trim();
+
+        if (!phone || !clientId || !actor) {
+          setNotice("Select a client, confirm WhatsApp number, and enter operator name.");
+          return;
+        }
+
+        const lines = [];
+        if (bodyText) lines.push(bodyText);
+        if (photoCount > 0) {
+          lines.push(`Attached in-memory photos: ${photoCount}${stageLabel ? ` (${stageLabel})` : ""}`);
+        }
+        lines.push("— U3S Business Solution");
+        const finalMessage = lines.join("\n");
+
+        const dispatchKind = invoiceId && photoCount > 0
+          ? "BILL_AND_PHOTOS"
+          : photoCount > 0
+            ? "PHOTOS"
+            : "BILL";
+
+        try {
+          if (state.tenantId) {
+            await apiPost("/api/gms/whatsapp/logs", {
+              tenantId: state.tenantId,
+              clientId,
+              invoiceId,
+              recipientWhatsapp: phone,
+              dispatchKind,
+              photoCountSent: photoCount,
+              messageSummary: finalMessage,
+              createdBy: actor
+            });
+          }
+
+          const waUrl = `https://wa.me/${encodeURIComponent(phone)}?text=${encodeURIComponent(finalMessage)}`;
+          window.open(waUrl, "_blank", "noopener,noreferrer");
+          clearMemoryPhotos();
+          await loadWhatsappLogsOnly();
+          setNotice("WhatsApp dispatch logged, filtered logs refreshed, and in-memory photos cleared.");
+        } catch (err) {
+          setNotice(`Could not log WhatsApp dispatch: ${err.message}`);
+        }
+      });
+
+      window.addEventListener("beforeunload", () => {
+        stopCamera();
+        clearMemoryPhotos();
+      });
+
+      applyTheme("light");
+      loadTenants();
+    })();
+  </script>
+</body>
+</html>
